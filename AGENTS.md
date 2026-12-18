@@ -1,4 +1,4 @@
-<!-- AI workflow template: 1.1.0 -->
+<!-- AI workflow template: 1.1.1 -->
 
 # Repository instructions
 
@@ -32,6 +32,7 @@
 
 ## Testing and Release Workflow
 
+- Before pushing a build for user testing through an existing version-based update mechanism, increment its version according to project conventions so installed copies detect the update. Documentation-only changes must not bump application versions; this does not authorize a stable release.
 - If the project has designated testing and main branches, implement, validate, commit and push to testing first. If another branch is active, report it and request approval before switching. After the testing push, report the commit, checks, remaining verification and simplest existing test method, then wait for release approval.
 - Without a designated testing branch, follow the established feature-branch workflow. Keep experimental changes off main. Request explicit approval for new branches, beta versioning, CI/CD changes, additional test infrastructure or opening a PR. Avoid force pushes and preserve unrelated work.
 - Use `npm ci` and `npm test` in `webapp/` for web changes. Use relevant existing native and packaging tests, verify any resulting IPK, and report behavior that needs a TV test.
