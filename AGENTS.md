@@ -1,4 +1,4 @@
-<!-- AI workflow template: 1.1.1 -->
+<!-- AI workflow template: 1.1.2 -->
 
 # Repository instructions
 
@@ -21,23 +21,30 @@
 
 ## Model and Reasoning Recommendations
 
-- Assess complexity before implementation. Recommend a lighter model or lower reasoning for routine work, or stronger reasoning for complex debugging, when useful. Briefly explain the recommendation.
-- Pause and report concrete blockers after repeated failures. Avoid speculative changes, unconfirmed model-switch claims, and invented usage or context statistics.
+- Assess task complexity. Recommend a different model or reasoning level only when materially useful; do not interrupt routine work or acknowledgements for model changes.
+- Pause and report concrete blockers after repeated failures instead of making speculative changes.
+- Never claim unconfirmed model switches or invent token, quota, or context statistics.
 
 ## Session Lifecycle and Completion
 
-- Continue related work and flag stale or conflicting context. Recommend a fresh session for unrelated objectives or unreliable context.
-- End implementation tasks with a concise status, changed files, validation, limitations, and a model or reasoning recommendation when useful. Include one session recommendation: CONTINUE, NEW SESSION, or CLOSE.
-- Preserve the handoff in PROJECT_STATE.md. Closing a session does not authorize release.
+- Continue clearly requested work without unnecessary confirmation. Ask only about genuine blockers or consequential ambiguity; do not invent new tasks.
+- At task completion, briefly report status, changed files, validation, limitations, and model/reasoning advice if useful.
+- CONTINUE, NEW SESSION, and CLOSE are advisory status labels, not commands or approval requests. Do not require the user to repeat them. Recommend a fresh session for unrelated objectives or unreliable context, not length alone.
+- Preserve necessary handoff state. Session closure never authorizes release.
 
 ## Testing and Release Workflow
 
-- Before pushing a build for user testing through an existing version-based update mechanism, increment its version according to project conventions so installed copies detect the update. Documentation-only changes must not bump application versions; this does not authorize a stable release.
-- If the project has designated testing and main branches, implement, validate, commit and push to testing first. If another branch is active, report it and request approval before switching. After the testing push, report the commit, checks, remaining verification and simplest existing test method, then wait for release approval.
-- Without a designated testing branch, follow the established feature-branch workflow. Keep experimental changes off main. Request explicit approval for new branches, beta versioning, CI/CD changes, additional test infrastructure or opening a PR. Avoid force pushes and preserve unrelated work.
+- On the existing non-production development branch selected or designated for the task, implement, validate, commit and push in-scope changes without separate approval. Use the established development branch when appropriate; switch to a clearly designated existing branch only when safe, otherwise ask. Preserve independent tracks and unrelated work.
+- Before pushing changes for user testing through an existing version-based update mechanism, increment the version according to project conventions and verify the update target. Documentation-only changes must not bump application versions.
+- After a development push, report the commit, version if applicable, checks, limitations and the simplest test method. Continue remaining requested work without waiting for release approval; manual user testing is optional unless project rules require it, and must not be claimed unless confirmed.
+- Publishing application changes to main, production, or a stable release requires explicit approval for that destination and change (e.g. "mehet main-be"). Plain "mehet", routine acknowledgements and session labels are not release approval. Explicitly requested documentation-only pushes do not authorize an application release.
+- If only main exists, follow the established workflow: prepare and validate changes locally, and obtain release approval before publishing application changes. Do not create branches automatically.
+- After release approval, follow the existing project-specific versioning, changelog, and synchronization rules. Preserve unrelated experimental changes.
+- Do not introduce beta versioning, new branches, CI/CD workflows or additional testing infrastructure without explicit approval. Use existing checks and report their limitations.
+- Record pending releases and relevant commits and verification limits in PROJECT_STATE.md at necessary handoffs.
+
+- Follow the established feature-branch workflow; keep experimental changes off main. Request explicit approval before opening a PR. Avoid force pushes and preserve unrelated work.
 - Use `npm ci` and `npm test` in `webapp/` for web changes. Use relevant existing native and packaging tests, verify any resulting IPK, and report behavior that needs a TV test.
-- Publishing to main, deploying to production or creating a stable release requires explicit approval for the completed change. An unambiguous “mehet” after handoff suffices. Manual user testing is optional and may only be reported when confirmed.
-- After approval, follow the existing release, versioning, changelog and branch synchronization procedures. Preserve unrelated experiments on testing and independent branches.
 
 ## Documentation Maintenance
 
